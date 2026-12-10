@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Login | AKASH BLOOD PORTAL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-area">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+        <h2>AKASH BLOOD PORTAL</h2>
+    </div>
+    <nav><a href="/">Home</a><a href="/register">Register</a></nav>
+</header>
+
+<main class="form-page">
+    <form class="form-box" method="POST" action="/login">
+        <h1>Welcome Back</h1>
+        <p class="intro">Login to your donor account.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required>
+
+        <button type="submit">Login</button>
+
+        <p class="bottom-text">
+            New donor? <a href="/register">Create an account</a>
+        </p>
+    </form>
+</main>
+
+</body>
+</html>

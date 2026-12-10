@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Registration | AKASH BLOOD PORTAL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-area">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+        <h2>AKASH BLOOD PORTAL</h2>
+    </div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+    </nav>
+</header>
+
+<main class="form-page">
+    <form class="form-box" method="POST" action="/register">
+        <h1>Become a Donor</h1>
+        <p class="intro">Join our community of voluntary donors.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your full name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" minlength="8"
+               placeholder="Minimum 8 characters" required>
+
+        <label>Blood Group</label>
+        <select name="blood_group" required>
+            <option value="">Select Blood Group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+            <option>O+</option>
+            <option>O-</option>
+        </select>
+
+        <label>City / Location</label>
+        <input type="text" name="location" placeholder="Enter your city" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone" pattern="[0-9]{10}"
+               placeholder="10-digit phone number" required>
+
+        <button type="submit">Create Donor Account</button>
+
+        <p class="bottom-text">
+            Already registered? <a href="/login">Login here</a>
+        </p>
+    </form>
+</main>
+
+</body>
+</html>
+

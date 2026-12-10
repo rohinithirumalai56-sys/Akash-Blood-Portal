@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard | AKASH BLOOD PORTAL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo-area">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+        <h2>AKASH BLOOD PORTAL</h2>
+    </div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="form-page">
+    <section class="form-box dashboard-box">
+        <h1>Donor Dashboard</h1>
+        <p class="intro">Welcome, {{ donor.name }}!</p>
+
+        <div class="dashboard-details">
+            <p><strong>Name:</strong> {{ donor.name }}</p>
+            <p><strong>Email:</strong> {{ donor.email }}</p>
+            <p><strong>Blood Group:</strong> {{ donor.blood_group }}</p>
+            <p><strong>Location:</strong> {{ donor.location }}</p>
+        </div>
+
+        <p class="bottom-text">
+            Thank you for joining the AKASH BLOOD PORTAL community.
+        </p>
+
+        <a href="/logout">Logout from your account</a>
+    </section>
+</main>
+
+</body>
+</html>
